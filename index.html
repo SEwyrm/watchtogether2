@@ -397,6 +397,10 @@ input:focus{box-shadow:0 0 0 3px rgba(232,70,95,.16);}
 .own-tools button:hover{color:var(--text);}
 .own-tools .danger{color:#ff7a8a;}
 @media(hover:hover){.own-tools{opacity:0;transition:opacity .15s;}.message:hover .own-tools,.message.open .own-tools,.own-tools:focus-within{opacity:1;}}
+@media(max-width:899px){
+#room.typing .video-slot{aspect-ratio:auto;height:min(34vh,240px);}
+#room.typing .info{display:none;}
+}
 </style>
 </head>
 <body>
@@ -2432,6 +2436,9 @@ $("chatInput").addEventListener("keydown",function(e){
     else if(e.key==="Escape"){ cancelReply(); }
 });
 $("chatInput").addEventListener("input",handleTypingInput);
+/* pendant la saisie sur téléphone, le lecteur reste visible au-dessus du clavier (mode compact) */
+$("chatInput").addEventListener("focus",function(){ $("room").classList.add("typing"); setTimeout(function(){ scrollChatBottom(true); },250); });
+$("chatInput").addEventListener("blur",function(){ setTimeout(function(){ if(document.activeElement!==$("chatInput")) $("room").classList.remove("typing"); },150); });
 
 
 /* =====================================================
