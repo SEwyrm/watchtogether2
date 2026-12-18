@@ -392,6 +392,11 @@ input:focus{box-shadow:0 0 0 3px rgba(232,70,95,.16);}
 .to-bottom{background:var(--surface-3);color:var(--text);border:1px solid var(--border-strong);}
 .avatar.host{box-shadow:0 0 0 2px var(--host);}
 .tab,.act-btn,.pill,.btn{transition:background .15s,color .15s,border-color .15s;}
+.own-tools{display:flex;gap:12px;justify-content:flex-end;margin-top:3px;padding-right:4px;font-size:11.5px;font-weight:600;color:var(--text-dim);}
+.own-tools button{padding:2px 4px;border-radius:6px;color:var(--text-dim);}
+.own-tools button:hover{color:var(--text);}
+.own-tools .danger{color:#ff7a8a;}
+@media(hover:hover){.own-tools{opacity:0;transition:opacity .15s;}.message:hover .own-tools,.message.open .own-tools,.own-tools:focus-within{opacity:1;}}
 </style>
 </head>
 <body>
@@ -1975,7 +1980,6 @@ const GIF_BASE="https://media.giphy.com/media/";
 function gifUrl(id){ return GIF_BASE+id+"/giphy.gif"; }
 const QUICK_EMOJIS=["🫠","🥲","😭","💀","🥵","😶‍🌫️","🫣","😵‍💫","🤡","🙃","🥹","😬","😂","🤣","😍","😎","🥳","🤯","😡","🙏","👀","🔥","💯","🍿"];
 const GIF_CATS=[
-    {label:"Emojis",emojis:true},
     {label:"Tout",all:true},
     {label:"Rire",ids:["BFYLNwlsSNtcc","26n6Gx9moCgs1pUuk","lszAB3TzFtRaU","fbUWl2JJezSbm","GpyS1lJXJYupG","TgOYjtgKpS9jAytUlh","5PhvVLqXDbaec50Rev","RyvAQHaKIaGJM4ekZr","4CTlTWDNqcBva","234Q4terXvIfmoey6R"]},
     {label:"Choc",ids:["EClkor8zYeOvs9StMN","5VKbvrjxpVJCM","yIJrNGX9wF7eE","jquDWJfPUMCiI","CPvaXMUWNXsKkzC9Sn","ulHBLRRaQR7GtrveEv","qomtdddnHtRRP2Xxa8","jIRPOnUASNsQw","VhuU9t5EUEnni","UdX5UF9CSe8oFdpwM2","14vFOciTnQjnl6","RhG9nrdlI96LPQ2Hnb","rn4EoaMWGbm0I9BvhZ","g81MzQjqGetotm4ZCv"]},
@@ -2115,6 +2119,7 @@ function sendEdit(id,text){
 }
 function deleteMessage(id){
     const e=msgEls.get(id); if(!e||!e.editable) return;
+    if(!confirm("Supprimer ce message ?")) return;
     applyDelete(id);
     if(isHost){ hostDeleteMessage(id,uid); } else { sendToHost({type:"delete",id:id}); }
 }
@@ -2365,6 +2370,13 @@ function addMessage(msg,opts){
             actions.appendChild(iconBtn("trash","Supprimer","danger",function(){ wrap.classList.remove("open"); deleteMessage(msg.id); }));
         }
         wrap.appendChild(actions);
+        if(editable){
+            const tools=document.createElement("div"); tools.className="own-tools";
+            const mk=function(t,cls,fn){ const b=document.createElement("button"); b.type="button"; b.textContent=t; if(cls) b.className=cls; b.addEventListener("click",function(e){ e.stopPropagation(); fn(); }); return b; };
+            tools.appendChild(mk("Modifier","",function(){ startEdit(msg.id); }));
+            tools.appendChild(mk("Supprimer","danger",function(){ deleteMessage(msg.id); }));
+            wrap.appendChild(tools);
+        }
 
         bubble.addEventListener("click",function(e){
             if(e.target.closest("a,button")) return;
