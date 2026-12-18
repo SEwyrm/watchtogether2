@@ -404,8 +404,19 @@ input:focus{box-shadow:0 0 0 3px rgba(232,70,95,.16);}
 /* hauteur = zone réellement visible (clavier compris) */
 body.in-room .app{height:var(--vvh,100dvh);}
 @media(max-width:899px){
-#room.typing .video-slot{height:clamp(170px,calc(var(--vvh,100dvh)*.38),260px);}
+#room.typing .video-slot{height:clamp(150px,calc(var(--vvh,100dvh)*.3),220px);}
+body.typing-kb .topbar{display:none;}
+#room.typing .chat-head{display:none;}
+#room.typing .player-col{position:relative;z-index:2;border:0;border-bottom:1px solid var(--border-strong);box-shadow:0 10px 26px rgba(0,0,0,.55);}
+#room.typing .chat-col{border:0;border-radius:0;background:var(--bg);}
+#room.typing .messages{padding-top:10px;}
 }
+.add-form{display:flex;gap:8px;align-items:center;}
+.add-form input{flex:1;min-width:0;height:44px;}
+.add-go{height:44px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:14px;white-space:nowrap;flex:none;}
+.add-q{width:44px;height:44px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border-strong);font-size:22px;line-height:1;flex:none;}
+.add-hint{font-size:12px;color:var(--text-dim);min-height:16px;}
+@media(max-width:899px){ #room.linkmode .video-slot{height:clamp(120px,calc(var(--vvh,100dvh)*.24),200px);} }
 </style>
 </head>
 <body>
@@ -538,11 +549,12 @@ body.in-room .app{height:var(--vvh,100dvh);}
                 <button id="chatToggle" class="act-btn desk-only" onclick="toggleCinema()" title="Masquer / afficher le chat"><span class="ic" data-i="chat"></span><span class="lbl">Chat</span></button>
             </div>
             <div id="addRow" class="add-row">
-                <input id="newMedia" type="url" placeholder="Colle un lien YouTube, .mp4, TikTok, site…" autocomplete="off">
-                <div class="btns">
-                    <button class="btn btn-primary sm" onclick="submitAdd('play')">Lire pour tous</button>
-                    <button class="btn btn-ghost sm" onclick="submitAdd('queue')">+ File d'attente</button>
+                <div class="add-form">
+                    <input id="newMedia" type="url" inputmode="url" enterkeyhint="go" placeholder="Colle un lien YouTube, .mp4, TikTok, site…" autocomplete="off" autocapitalize="off" spellcheck="false">
+                    <button type="button" class="add-go" onclick="submitAdd('play')" title="Lancer pour tout le monde">Lancer</button>
+                    <button type="button" class="add-q" onclick="submitAdd('queue')" title="Ajouter à la file d'attente" aria-label="Ajouter à la file d'attente">+</button>
                 </div>
+                <div id="addHint" class="add-hint"></div>
             </div>
         </div>
     </div>
@@ -1941,11 +1953,33 @@ function submitAdd(mode){
     const input=$("newMedia");
     const m=parseMedia(input.value,true);
     if(!m){ toast("Lien invalide."); return; }
+    $("addHint").textContent="";
     if(mode==="queue"){ requestQueue(m,null); } else { requestMedia(m,null); }
     input.value="";
     $("addRow").classList.remove("open");
 }
 $("newMedia").addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); submitAdd("play"); } });
+/* lien : création automatique dès qu'il est reconnu (collé, saisi ou validé) */
+(function(){
+    const nm=$("newMedia");
+    let autoTimer=null;
+    function showHint(){
+        const v=nm.value.trim();
+        const m=v?parseMedia(v,true):null;
+        $("addHint").textContent=!v?"":m?("Lien reconnu : "+(m.type==="youtube"?"YouTube":m.type==="video"?"vidéo directe":"site web")+(canLaunch()?" — lancement en cours…":" — l'hôte limite le lancement")):"Lien non reconnu pour l'instant";
+        return m;
+    }
+    nm.addEventListener("input",function(){
+        clearTimeout(autoTimer);
+        const m=showHint();
+        if(m) autoTimer=setTimeout(function(){ if(parseMedia(nm.value.trim(),true)) submitAdd("play"); },700);
+    });
+    nm.addEventListener("paste",function(){
+        setTimeout(function(){ if(showHint()){ clearTimeout(autoTimer); submitAdd("play"); } },0);
+    });
+    nm.addEventListener("focus",function(){ $("room").classList.add("linkmode"); document.body.classList.add("typing-kb"); setTimeout(function(){ syncViewport(); },250); });
+    nm.addEventListener("blur",function(){ setTimeout(function(){ if(document.activeElement!==nm){ $("room").classList.remove("linkmode"); if(document.activeElement!==$("chatInput")) document.body.classList.remove("typing-kb"); } },200); });
+})();
 
 function flyReaction(){ /* réactions sur l'écran supprimées : les réactions se font sur les messages */ }
 
@@ -2464,8 +2498,8 @@ function syncViewport(){
 if(window.visualViewport){ visualViewport.addEventListener("resize",syncViewport); visualViewport.addEventListener("scroll",syncViewport); }
 window.addEventListener("resize",syncViewport);
 syncViewport();
-$("chatInput").addEventListener("focus",function(){ $("room").classList.add("typing"); setTimeout(function(){ syncViewport(); scrollChatBottom(true); },250); });
-$("chatInput").addEventListener("blur",function(){ setTimeout(function(){ if(document.activeElement!==$("chatInput")) $("room").classList.remove("typing"); },150); });
+$("chatInput").addEventListener("focus",function(){ $("room").classList.add("typing"); document.body.classList.add("typing-kb"); setTimeout(function(){ syncViewport(); scrollChatBottom(true); },250); });
+$("chatInput").addEventListener("blur",function(){ setTimeout(function(){ if(document.activeElement!==$("chatInput")){ $("room").classList.remove("typing"); document.body.classList.remove("typing-kb"); } },150); });
 
 
 /* =====================================================
