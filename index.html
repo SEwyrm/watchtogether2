@@ -2223,12 +2223,24 @@ function cancelReply(){
     if(wasEdit){ $("chatInput").value=""; }
 }
 
-function nearBottom(){ const c=$("chat"); return c.scrollHeight-c.scrollTop-c.clientHeight<90; }
+/* "suivre le chat" : vrai tant que l'utilisateur n'est pas remonté volontairement dans l'historique */
+let followChat=true, lastChatTop=0;
+const chatEl=$("chat");
+function atChatBottom(){ return chatEl.scrollHeight-chatEl.scrollTop-chatEl.clientHeight<60; }
+function nearBottom(){ return followChat; }
 function scrollChatBottom(force){
     const c=$("chat");
-    if(force||nearBottom()){ c.scrollTop=c.scrollHeight; $("toBottom").classList.add("hidden"); }
+    if(force) followChat=true;
+    if(force||followChat){ c.scrollTop=c.scrollHeight; $("toBottom").classList.add("hidden"); }
 }
-$("chat").addEventListener("scroll",function(){ if(nearBottom()){ $("toBottom").classList.add("hidden"); } },{passive:true});
+chatEl.addEventListener("scroll",function(){
+    const top=chatEl.scrollTop;
+    if(atChatBottom()){ followChat=true; $("toBottom").classList.add("hidden"); }
+    else if(top<lastChatTop-2){ followChat=false; }   /* défilement vers le haut : on arrête de suivre */
+    lastChatTop=top;
+},{passive:true});
+/* si la zone de chat change de taille (clavier, rotation), on reste collé en bas si on suivait */
+if(window.ResizeObserver){ new ResizeObserver(function(){ if(followChat) chatEl.scrollTop=chatEl.scrollHeight; }).observe(chatEl); }
 /* un clic en dehors d'un message referme sa barre d'actions */
 $("chat").addEventListener("click",function(e){
     if(!e.target.closest(".message")){ closeActions(); }
@@ -2412,7 +2424,7 @@ function addMessage(msg,opts){
     while(chat.childElementCount>250){ chat.removeChild(chat.firstChild); }
     if(msgEls.size>320){ msgEls.delete(msgEls.keys().next().value); }
 
-    if(stick||msg.uid===uid){ chat.scrollTop=chat.scrollHeight; }
+    if(stick||msg.uid===uid){ followChat=true; chat.scrollTop=chat.scrollHeight; }
     else if(!silent){ $("toBottom").classList.remove("hidden"); }
 }
 
