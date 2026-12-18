@@ -243,6 +243,9 @@ input.seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background
 .msg-actions button{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:17px;line-height:1;color:var(--text);transition:background .15s,transform .12s;}
 .msg-actions button:hover{background:rgba(255,255,255,.12);}
 .msg-actions button:active{transform:scale(.85);}
+.react-scroll{display:flex;align-items:center;gap:2px;max-width:186px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent;-webkit-overflow-scrolling:touch;}
+.react-scroll button{flex:0 0 auto;}
+.msg-actions{max-width:100%;}
 .msg-actions .sep{width:1px;height:18px;background:var(--border-strong);margin:0 3px;}
 .msg-actions .icon{width:16px;height:16px;}
 .msg-actions .danger{color:#ff7a8a;}
@@ -257,9 +260,9 @@ input.seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background
 .gif-picker{position:absolute;left:10px;right:10px;bottom:66px;height:min(340px,60%);display:flex;flex-direction:column;background:rgba(21,21,30,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--border-strong);border-radius:16px;z-index:5;box-shadow:0 20px 50px rgba(0,0,0,.65);animation:pop .22s var(--ease) both;overflow:hidden;}
 .gif-cats{flex:none;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px;border-bottom:1px solid var(--border);}
 .gif-cats::-webkit-scrollbar{display:none;}
-.gif-cats button{flex:0 0 auto;width:40px;height:36px;border-radius:10px;font-size:20px;background:var(--surface-2);border:1px solid transparent;transition:background .15s,transform .12s;}
+.gif-cats button{flex:0 0 auto;height:34px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--text-dim);background:var(--surface-2);border:1px solid transparent;transition:background .15s,transform .12s;}
 .gif-cats button:hover{background:var(--surface-3);}
-.gif-cats button.active{border-color:var(--accent);background:rgba(255,61,90,.16);}
+.gif-cats button.active{border-color:var(--accent);background:rgba(255,61,90,.16);color:#fff;}
 .gif-grid{flex:1;min-height:0;overflow-y:auto;padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-content:start;}
 .gif-emojis{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;}
 .gif-emojis button{width:42px;height:42px;border-radius:12px;font-size:24px;background:var(--surface-2);transition:transform .12s;}
@@ -331,6 +334,64 @@ input.seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background
 @media(hover:hover){.video-frame:hover .vc{opacity:1;}}
 @media(max-width:480px){.pill{padding:6px 9px;gap:6px;}.pill #statusText{display:none;}.brand .t{font-size:16px;}.topbar{padding:10px 12px;gap:8px;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important;}}
+
+/* ===== Mise en page sobre (sans halos ni dégradés) ===== */
+:root{
+    --accent:#e8465f;
+    --accent-2:#e8465f;
+    --accent-grad:#e8465f;
+    --radius:10px;
+    --radius-lg:14px;
+    --surface:#121218;
+    --surface-2:#18181f;
+    --surface-3:#22222b;
+    --border:rgba(255,255,255,.07);
+    --border-strong:rgba(255,255,255,.12);
+    --text-dim:#8e8e9c;
+}
+body::before{display:none;}
+body{background:#0a0a0e;}
+.topbar{padding:14px 20px;}
+.brand{font-size:16px;font-weight:700;letter-spacing:-.2px;}
+.brand .t{color:var(--text);}
+.logo-mark{background:var(--accent);box-shadow:none;border-radius:8px;width:28px;height:28px;}
+.pill{background:transparent;border-color:var(--border);color:var(--text-dim);font-weight:500;padding:6px 11px;}
+#inviteBtn{background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong);box-shadow:none;}
+#inviteBtn:hover{background:var(--surface-3);}
+.icon-btn{background:transparent;border-color:transparent;}
+.icon-btn:hover{background:var(--surface-2);}
+.icon-btn.accent,.act-btn.accent,.btn-primary,.gesture button,.to-bottom{box-shadow:none;}
+.card{background:var(--surface);box-shadow:none;border:1px solid var(--border);padding:28px;}
+.home-icon{background:var(--accent);box-shadow:none;border-radius:12px;width:48px;height:48px;margin-bottom:16px;}
+.btn{min-height:44px;font-weight:600;letter-spacing:0;}
+.btn-primary{background:var(--accent);box-shadow:none;}
+.btn-primary:hover{filter:brightness(1.08);}
+input[type=text],input[type=url]{background:var(--surface-2);border-color:var(--border);height:44px;}
+input:focus{box-shadow:0 0 0 3px rgba(232,70,95,.16);}
+.video-empty{background:#0d0d12;}
+.video-frame{border-radius:12px;}
+.mini-chip{background:transparent;color:var(--host);padding:0;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;}
+.mini-chip.guest{background:transparent;color:var(--text-dim);}
+.info{padding:14px 4px 12px;gap:10px;}
+.info-title,.info h2,.info-title{font-weight:600;font-size:17px;}
+.act-btn{background:transparent;border-color:var(--border);height:34px;font-weight:500;font-size:13px;}
+.act-btn:hover{background:var(--surface-2);}
+.act-btn.accent{background:var(--accent);border-color:transparent;color:#fff;}
+.tab{font-weight:600;}
+.tab.active{background:var(--surface-2);}
+.badge{background:var(--accent);}
+.chip{background:transparent;}
+.message.me .bubble{background:var(--surface-3);border-color:transparent;color:var(--text);border-radius:12px 12px 4px 12px;}
+.bubble{background:var(--surface-2);border:0;border-radius:12px 12px 12px 4px;}
+.msg-actions{box-shadow:none;background:var(--surface-2);}
+.rchip.mine{background:rgba(232,70,95,.14);border-color:rgba(232,70,95,.5);}
+.gif-picker{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.5);}
+.menu{background:var(--surface);box-shadow:0 14px 40px rgba(0,0,0,.55);}
+#toast{background:var(--surface-2);border-radius:10px;}
+.typing-indicator{background:transparent;color:var(--text-dim);font-style:normal;font-size:12px;}
+.to-bottom{background:var(--surface-3);color:var(--text);border:1px solid var(--border-strong);}
+.avatar.host{box-shadow:0 0 0 2px var(--host);}
+.tab,.act-btn,.pill,.btn{transition:background .15s,color .15s,border-color .15s;}
 </style>
 </head>
 <body>
@@ -340,7 +401,7 @@ input.seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background
     <div class="brand"><span class="logo-mark"><span class="ic" data-i="play"></span></span><span class="t">WatchTogether</span></div>
     <div class="topbar-right">
         <div class="pill"><span id="statusDot" class="status-dot"></span><span id="statusText">Hors ligne</span></div>
-        <button id="inviteBtn" class="btn btn-primary sm hidden" onclick="inviteFriends()"><span class="ic" data-i="share"></span><span class="lbl">Inviter</span></button>
+        <button id="inviteBtn" class="btn sm hidden" onclick="inviteFriends()"><span class="ic" data-i="share"></span><span class="lbl">Inviter</span></button>
         <button id="menuBtn" class="icon-btn hidden" onclick="toggleMenu(event)" title="Menu"><span class="ic" data-i="dots"></span></button>
     </div>
     <div id="menu" class="menu hidden"></div>
@@ -353,7 +414,7 @@ input.seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background
 <section id="home" class="hidden">
     <div class="hero card">
         <div class="home-icon"><span class="ic" data-i="play"></span></div>
-        <h1>Regardez ensemble, <em>en direct</em></h1>
+        <h1>Regarder ensemble</h1>
         <p class="subtitle">Crée une salle privée, colle un lien YouTube ou un site, et partage le lien d'invitation. Lecture, pause et position sont synchronisées pour tout le monde.</p>
 
         <div class="field">
@@ -373,7 +434,6 @@ input.seek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background
             <button class="btn btn-ghost" onclick="goJoinCode()">Rejoindre</button>
         </div>
         <div class="feature-list">
-            <span class="chip">Synchro lecture</span><span class="chip">Contrôle de l'hôte</span><span class="chip">Chat + GIF</span><span class="chip">Réactions</span><span class="chip">File d'attente</span><span class="chip">Mode pub</span>
         </div>
     </div>
 </section>
@@ -1774,6 +1834,7 @@ function renderMenu(){
     m.appendChild(menuItem("Son des notifications",{on:soundOn,fn:function(){
         soundOn=!soundOn; lsSet("wtaSound",soundOn?"1":"0"); renderMenu();
     }}));
+    m.appendChild(menuItem("Notifications du navigateur",{on:notifOn,fn:toggleNotif}));
     m.appendChild(menuItem("Quitter la salle",{danger:true,fn:leaveRoom}));
 }
 function leaveRoom(){
@@ -1914,22 +1975,26 @@ const GIF_BASE="https://media.giphy.com/media/";
 function gifUrl(id){ return GIF_BASE+id+"/giphy.gif"; }
 const QUICK_EMOJIS=["🫠","🥲","😭","💀","🥵","😶‍🌫️","🫣","😵‍💫","🤡","🙃","🥹","😬","😂","🤣","😍","😎","🥳","🤯","😡","🙏","👀","🔥","💯","🍿"];
 const GIF_CATS=[
-    {i:"🫠",emojis:true},
-    {i:"⭐",all:true},
-    {i:"😂",ids:["BFYLNwlsSNtcc","26n6Gx9moCgs1pUuk","lszAB3TzFtRaU","fbUWl2JJezSbm","GpyS1lJXJYupG"]},
-    {i:"😮",ids:["EClkor8zYeOvs9StMN","5VKbvrjxpVJCM","yIJrNGX9wF7eE","jquDWJfPUMCiI","CPvaXMUWNXsKkzC9Sn","ulHBLRRaQR7GtrveEv"]},
-    {i:"👏",ids:["QTAVEex4ANH1pcdg16","l4q8cJzGdR9J8w3hS","l3q2XhfQ8oCkm1Ts4","4PXUYM1bXS3lRXO7lX","MAzunB1Ru6zAYlYgPD","JoSiL3L4ON8DlyVxv0","xHMIDAy1qkzNS"]},
-    {i:"🥂",ids:["Yp8GKgfytxQVq","XtUPfbJIltIaY","3o6ZsUJ44ffpnAW7Dy","HloNK1z39EkEQcreIo","BPJmthQ3YRwD6QqcVD","T4yTe36GUYrb6dUKsj","xT8qAY7e9If38xkrIY"]},
-    {i:"🤔",ids:["3oKIPl97G9KsnxS3XG","y3QOvy7xxMwKI","kPtv3UIPrv36cjxqLs","hv53DaYcXWe3nRbR1A","7TwPbkbwhIGx4PEAQt","3s6IlivlQZQ5xtFcO2","i1JSXl0MfeRd6"]},
-    {i:"😏",ids:["u8ontzUmtHnmuBt5IQ","GwLkw4RIIr6Q4e5hUc","l41m4sZ3LlhPu8P0Q","44b1ABtsG7VTy","7YrnYstmGxYFa","5a9Wk5dfDjGUeQrIFC","14mMcy6w8agzhS","lxALi8tsXUo8","ePWlG9xYQn7cQ"]},
-    {i:"🙄",ids:["14aUO0Mf7dWDXW","3oFzm25c9cyPt1TYDC","3otPoEWP8c9eaOnQFq","11vQbiTMSDx0o8","eUrE2DuMKOE0g","54PaD9dWT0go"]},
-    {i:"😭",ids:["4qWmBL4Ttzpu","3DE8eBtxSQsKc","j0vY3GTYwnj97tkbDa","IzEopGVvK5MtigFfjW","6qFFgNgextP9u","iJJ6E58EttmFqgLo96","4vQyO4VgU8XngKKhDx","d2lcHJTG5Tscg"]},
-    {i:"💃",ids:["aCB9UFwAw7Nio","Bl10664xbIVkk","bJGQavEgK77jy","EJMyMO22UxP68","pa37AAGzKXoek","RLcQGYmQU36d3FceiP","l0MYt5jPR6QX5pnqM"]},
-    {i:"🎤",ids:["143qWPF33HtSTK","ni7uQ7e0m4A92","kKJ8YFi1VVhHFudiz2","yL8owUPEgKTgIbzopT"]},
-    {i:"😠",ids:["p9ZAlzLAvkJhu","x0OXj3I8NNAwNrdKGG","GqmueiJhPOKNSoFnA3"]},
-    {i:"👎",ids:["W0SLa0YuzWBZ6","11GB63PhOmwVhu","KOUp2nbwHm7vy","qiDb8McXyj6Eg","P2uAlsXZEQo2OAaNcN"]},
-    {i:"😴",ids:["2fbgqwZL9YSJO","rY3k1k7AcoJq5tz0uL","VbbKTXH8zaJsQOkfau"]},
-    {i:"🎞️",ids:["10Jpr9KSaXLchW","3NUJ4FwSp4MJG","pls8xeXFbASfGMn6jD","gVoBC0SuaHStq","Jsh76ebLjjxmG0dVex","NpL4D3Oc2bJUMAXF9P","Atc9QCyWLGHgLZhHDp","22CEvbj04nLLq","wVcNP3TnXbl84","Vi4MRwWi9sYpi","pUeXcg80cO8I8","12aW6JtfvUdcdO","XQq8UMo254P16","xT9IgG50Fb7Mi0prBC","VRGLZ1TjnRHUs","XPQL7UFNyfuEg"]}
+    {label:"Emojis",emojis:true},
+    {label:"Tout",all:true},
+    {label:"Rire",ids:["BFYLNwlsSNtcc","26n6Gx9moCgs1pUuk","lszAB3TzFtRaU","fbUWl2JJezSbm","GpyS1lJXJYupG","TgOYjtgKpS9jAytUlh","5PhvVLqXDbaec50Rev","RyvAQHaKIaGJM4ekZr","4CTlTWDNqcBva","234Q4terXvIfmoey6R"]},
+    {label:"Choc",ids:["EClkor8zYeOvs9StMN","5VKbvrjxpVJCM","yIJrNGX9wF7eE","jquDWJfPUMCiI","CPvaXMUWNXsKkzC9Sn","ulHBLRRaQR7GtrveEv","qomtdddnHtRRP2Xxa8","jIRPOnUASNsQw","VhuU9t5EUEnni","UdX5UF9CSe8oFdpwM2","14vFOciTnQjnl6","RhG9nrdlI96LPQ2Hnb","rn4EoaMWGbm0I9BvhZ","g81MzQjqGetotm4ZCv"]},
+    {label:"Bravo",ids:["QTAVEex4ANH1pcdg16","l4q8cJzGdR9J8w3hS","l3q2XhfQ8oCkm1Ts4","4PXUYM1bXS3lRXO7lX","MAzunB1Ru6zAYlYgPD","JoSiL3L4ON8DlyVxv0","xHMIDAy1qkzNS","wDg0KFWxccjjmbSEPd","s4VoCsFz8prlhSFCeS","ag3PWAeHrCdWV0tlkD","VN0kABgDMpxu785OpO","hmVVRM1uV7vYA"]},
+    {label:"Mic drop",ids:["15BuyagtKucHm","DkoUOToBlbpGpV6QjQ","KL7I5MXrcvezC","c0WSJdF9zswcQNq4im","bYLqbPPBAgXO13EPkt","xT9IgfNPRprdidd3Bm","FNYDLTrpgcjbZD4vS6","Onz7Kbh3TlY6GVHp2q","3o7qDSOvfaCO9b3MlO","fC9gAyO6rnnAMWrJKa"]},
+    {label:"Cheers",ids:["Yp8GKgfytxQVq","XtUPfbJIltIaY","3o6ZsUJ44ffpnAW7Dy","HloNK1z39EkEQcreIo","BPJmthQ3YRwD6QqcVD","T4yTe36GUYrb6dUKsj","xT8qAY7e9If38xkrIY"]},
+    {label:"Réfléchir",ids:["3oKIPl97G9KsnxS3XG","y3QOvy7xxMwKI","kPtv3UIPrv36cjxqLs","hv53DaYcXWe3nRbR1A","7TwPbkbwhIGx4PEAQt","3s6IlivlQZQ5xtFcO2","i1JSXl0MfeRd6","l0HlvtIPzPdt2usKs","l0EwZ92cG9x9VPC7u"]},
+    {label:"Malin",ids:["u8ontzUmtHnmuBt5IQ","GwLkw4RIIr6Q4e5hUc","l41m4sZ3LlhPu8P0Q","44b1ABtsG7VTy","7YrnYstmGxYFa","5a9Wk5dfDjGUeQrIFC","14mMcy6w8agzhS","lxALi8tsXUo8","ePWlG9xYQn7cQ","XHBQuYX3PiTRNaHADq","1fRCAWBGBkikM","NvgkEvycaWhPi"]},
+    {label:"Facepalm",ids:["14aUO0Mf7dWDXW","3ohryjgtBSYU2DJap2","3oFzm25c9cyPt1TYDC","3otPoEWP8c9eaOnQFq","11vQbiTMSDx0o8","eUrE2DuMKOE0g","54PaD9dWT0go"]},
+    {label:"Pleurer",ids:["4qWmBL4Ttzpu","3DE8eBtxSQsKc","j0vY3GTYwnj97tkbDa","IzEopGVvK5MtigFfjW","6qFFgNgextP9u","iJJ6E58EttmFqgLo96","4vQyO4VgU8XngKKhDx","d2lcHJTG5Tscg","234Q4terXvIfmoey6R","A5oQ2YR8oyTuM"]},
+    {label:"Danse",ids:["aCB9UFwAw7Nio","Bl10664xbIVkk","bJGQavEgK77jy","EJMyMO22UxP68","pa37AAGzKXoek","RLcQGYmQU36d3FceiP","l0MYt5jPR6QX5pnqM","jxxKG7DdQxy7NQ9YqD","YavBAb0FaTUtNVrgnO"]},
+    {label:"Chanter",ids:["143qWPF33HtSTK","ni7uQ7e0m4A92","kKJ8YFi1VVhHFudiz2","yL8owUPEgKTgIbzopT","4QqKqLoVbbeWEVjVGv"]},
+    {label:"Menace",ids:["p9ZAlzLAvkJhu","x0OXj3I8NNAwNrdKGG","GqmueiJhPOKNSoFnA3","on8WmLm7zDVwyS6BF3","ZYlp0Ah1MUPhMzFZeO"]},
+    {label:"Pouce bas",ids:["W0SLa0YuzWBZ6","11GB63PhOmwVhu","KOUp2nbwHm7vy","qiDb8McXyj6Eg","P2uAlsXZEQo2OAaNcN","LVIbmaUwpRJ1C","CvZuv5m5cKl8c","mgqefqwSbToPe"]},
+    {label:"Ok",ids:["0myZ8c3B6oXpif9CAf","tm9gUDnyyP8gzjP85o","huyVJYSKcArLiu8J5g","R459x856IfF6w","sAGqd8yDHTGtGYzRgG","94dhPh5rA36W6iOWUt","1fRCAWBGBkikM","J8FZIm9VoBU6Q"]},
+    {label:"Câlin",ids:["PyhiwT9P9WmBF2u8rd","bvFS4rALdNDag","7Wcyq7KvKFNTO","oHsiGU9cDoOzDVwHyV","VbawWIGNtKYwOFXF7U","tw0LjsuaNqzlkj7qJR","vVGzlimI9KAOQ","ABjJcFelbuanC"]},
+    {label:"Fatigue",ids:["2fbgqwZL9YSJO","rY3k1k7AcoJq5tz0uL","VbbKTXH8zaJsQOkfau","4VUgpQ9FiYEBCA9wM1"]},
+    {label:"Fête",ids:["T4yTe36GUYrb6dUKsj","xT8qAY7e9If38xkrIY","xjZtu4qi1biIo","VRuxlH7dZifN6"]},
+    {label:"Divers",ids:["10Jpr9KSaXLchW","3NUJ4FwSp4MJG","pls8xeXFbASfGMn6jD","gVoBC0SuaHStq","Jsh76ebLjjxmG0dVex","NpL4D3Oc2bJUMAXF9P","Atc9QCyWLGHgLZhHDp","22CEvbj04nLLq","wVcNP3TnXbl84","Vi4MRwWi9sYpi","pUeXcg80cO8I8","12aW6JtfvUdcdO","XQq8UMo254P16","xT9IgG50Fb7Mi0prBC","VRGLZ1TjnRHUs","XPQL7UFNyfuEg","k9I3TlUpxjNx1A87W3","g4iyjX9WbwsfChkW7W"]}
 ];
 const GIF_LIST=(function(){
     const seen={}, out=[];
@@ -1971,7 +2036,7 @@ function toggleGifPicker(){
         gifBuilt=true;
         GIF_CATS.forEach(function(c,i){
             const b=document.createElement("button");
-            b.type="button"; b.textContent=c.i;
+            b.type="button"; b.textContent=c.label; b.title=c.label;
             b.addEventListener("click",function(){ gifTab=i; renderGifGrid(); });
             $("gifCats").appendChild(b);
         });
@@ -1983,7 +2048,8 @@ function toggleGifPicker(){
 /* =====================================================
    CHAT : envoyer, répondre, modifier, supprimer, réagir
 ===================================================== */
-const MSG_REACTS=["❤️","😂","😮","😢","👍","🔥"];
+const MSG_REACTS=["❤️","😂","😮","😢","👍","🔥","👏","🙏","😍","🤣","😭","🥲","😡","🤯","💀","🫠","🎉","👀","💯","😎","🥳","🤔","🙄","👎","🤡","😬","🥹","🍿","✅","❌"];
+const MSG_REACTS_SHOW=MSG_REACTS;
 let msgCounter=0, lastMsg=null;
 const seenIds=new Set();
 let editContext=null;
@@ -2283,13 +2349,16 @@ function addMessage(msg,opts){
 
         /* barre d'actions : réactions, répondre, modifier, supprimer */
         const actions=document.createElement("div"); actions.className="msg-actions";
-        MSG_REACTS.forEach(function(emo){
+        const rs=document.createElement("div"); rs.className="react-scroll";
+        MSG_REACTS_SHOW.forEach(function(emo){
             const b=document.createElement("button"); b.type="button"; b.textContent=emo; b.title="Réagir "+emo;
             b.addEventListener("click",function(e){ e.stopPropagation(); toggleReact(msg.id,emo); wrap.classList.remove("open"); });
-            actions.appendChild(b);
+            rs.appendChild(b);
         });
+        actions.appendChild(rs);
         const sep=document.createElement("span"); sep.className="sep"; actions.appendChild(sep);
         actions.appendChild(iconBtn("reply","Répondre","",function(){ wrap.classList.remove("open"); setReplyContext(msg.uid===uid?"Toi":(msg.name||"Invité"),snippet); }));
+        if(textSpan){ actions.appendChild(iconBtn("copy","Copier","",function(){ wrap.classList.remove("open"); copyText(msg.text); })); }
         const editable=isMe&&!!textSpan;
         if(editable){
             actions.appendChild(iconBtn("edit","Modifier","",function(){ wrap.classList.remove("open"); startEdit(msg.id); }));
@@ -2314,6 +2383,9 @@ function addMessage(msg,opts){
         lastMsg=msg;
 
         if(!isMe&&!silent){
+            if(document.hidden&&notifOn&&"Notification" in window&&Notification.permission==="granted"){
+                try{ const nt=new Notification((msg.name||"Message")+" — WatchTogether",{body:String(msg.text||snippet||"").slice(0,120),tag:"wta"}); setTimeout(function(){ nt.close(); },6000); }catch(e){}
+            }
             if(currentTab!=="chat"){ unread++; }
             if(document.hidden){ unreadHidden++; }
             if(currentTab!=="chat"||document.hidden){ beep(); }
@@ -2348,6 +2420,36 @@ $("chatInput").addEventListener("keydown",function(e){
     else if(e.key==="Escape"){ cancelReply(); }
 });
 $("chatInput").addEventListener("input",handleTypingInput);
+
+
+/* =====================================================
+   AJOUTS : copie, notifications, défilement des réactions à la molette
+===================================================== */
+ICON_PATHS.copy='<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>';
+function copyText(t){
+    const done=function(){ toast("Message copié."); };
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(String(t||"")).then(done).catch(function(){ toast("Copie impossible."); }); }
+    else{ toast("Copie impossible sur ce navigateur."); }
+}
+let notifOn=false;
+try{ notifOn=localStorage.getItem("wtaNotif")==="1"; }catch(e){}
+function toggleNotif(){
+    closeMenu();
+    if(notifOn){ notifOn=false; lsSet("wtaNotif","0"); toast("Notifications désactivées."); return; }
+    if(!("Notification" in window)){ toast("Notifications non disponibles ici."); return; }
+    const done=function(p){
+        if(p==="granted"){ notifOn=true; lsSet("wtaNotif","1"); toast("Notifications activées (onglet en arrière-plan)."); }
+        else{ toast("Notifications refusées par le navigateur."); }
+    };
+    if(Notification.permission==="granted") done("granted");
+    else Notification.requestPermission().then(done).catch(function(){ done("denied"); });
+}
+$("chat").addEventListener("wheel",function(e){
+    const rs=e.target.closest&&e.target.closest(".react-scroll");
+    if(rs&&Math.abs(e.deltaY)>Math.abs(e.deltaX)&&rs.scrollWidth>rs.clientWidth){
+        rs.scrollLeft+=e.deltaY; e.preventDefault();
+    }
+},{passive:false});
 
 /* =====================================================
    ECRANS : accueil / invitation / salle
