@@ -1,6 +1,6 @@
 {
-  "name": "ProjetX",
-  "short_name": "ProjetX",
+  "name": "RaveDeWish",
+  "short_name": "RaveDeWish",
   "description": "Regarder ensemble, synchronisé, sans compte.",
   "start_url": "./",
   "scope": "./",

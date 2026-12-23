@@ -1,6 +1,6 @@
 "use strict";
 /* =========================================================
-   ProjetX
+   RaveDeWish
    - L'hôte est la source de vérité, les invités se calent sur lui.
    - Si l'hôte disparaît, le plus ancien invité reprend la salle.
    - Réseau : PeerJS (WebRTC), aucun serveur à nous.
@@ -1213,7 +1213,7 @@ function toggleGuestControl(){
 function toggleCinema(){ $("room").classList.toggle("cinema"); }
 function inviteFriends(){
     const url=createRoomLink();
-    if(navigator.share){ navigator.share({title:"ProjetX",text:"Rejoins ma séance !",url:url}).catch(function(){}); }
+    if(navigator.share){ navigator.share({title:"RaveDeWish",text:"Rejoins ma séance !",url:url}).catch(function(){}); }
     else{ copyRoomLink(); }
 }
 
@@ -1233,7 +1233,7 @@ function updateBadges(){
     q.textContent=queue.length;
     q.classList.toggle("hidden",queue.length===0);
     $("queueCount").textContent=queue.length+(queue.length>1?" en attente":" en attente");
-    document.title=(unreadHidden>0?"("+unreadHidden+") ":"")+"ProjetX";
+    document.title=(unreadHidden>0?"("+unreadHidden+") ":"")+"RaveDeWish";
 }
 document.addEventListener("visibilitychange",function(){
     if(!document.hidden){ unreadHidden=0; updateBadges(); }
@@ -1783,7 +1783,7 @@ function addMessage(msg,opts){
 
         if(!isMe&&!silent){
             if(document.hidden&&notifOn&&"Notification" in window&&Notification.permission==="granted"){
-                try{ const nt=new Notification((msg.name||"Message")+" — ProjetX",{body:String(msg.text||snippet||"").slice(0,120),tag:"wta"}); setTimeout(function(){ nt.close(); },6000); }catch(e){}
+                try{ const nt=new Notification((msg.name||"Message")+" — RaveDeWish",{body:String(msg.text||snippet||"").slice(0,120),tag:"wta"}); setTimeout(function(){ nt.close(); },6000); }catch(e){}
             }
             if(currentTab!=="chat"){ unread++; }
             if(document.hidden){ unreadHidden++; }
