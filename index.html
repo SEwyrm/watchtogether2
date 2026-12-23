@@ -3,47 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#0a0a0e">
+<meta name="theme-color" content="#0b0b10">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>WatchTogether</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8465f'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff3d5a'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://media.giphy.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    WatchTogether : feuille de style
-   Noir, un seul rouge, Inter. Le mouvement sert à montrer
+   Noir profond, rouge corail en dégradé, Inter. Le mouvement sert à montrer
    ce qui change (écrans, synchro), jamais de décor.
 ========================================================= */
 :root{
-    --bg:#0a0a0e;
-    --sunken:#0d0d12;
-    --surface:#121218;
-    --surface-2:#18181f;
-    --surface-3:#22222b;
-    --line:rgba(255,255,255,.07);
-    --line-2:rgba(255,255,255,.14);
+    --bg:#0b0b10;
+    --sunken:#08080c;
+    --surface:#15151e;
+    --surface-2:#1c1c28;
+    --surface-3:#262634;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.16);
     --text:#f4f4f8;
-    --dim:#8e8e9c;
-    --faint:#62627a;
-    --accent:#e8465f;
-    --accent-hover:#ee5870;
-    --accent-soft:rgba(232,70,95,.14);
-    --accent-line:rgba(232,70,95,.5);
+    --dim:#9b9bb0;
+    --faint:#6c6c82;
+    --accent:#ff3d5a;
+    --accent-2:#ff6a3d;
+    --accent-hover:#ff5470;
+    --accent-grad:linear-gradient(135deg,#ff3d5a,#ff6a3d);
+    --accent-soft:rgba(255,61,90,.14);
+    --accent-line:rgba(255,61,90,.5);
     --host:#ffc857;
     --ok:#34e6a0;
-    --link:#7fc0ff;
+    --link:#3da5ff;
     --danger:#ff7a8a;
-    --r-s:6px;
-    --r-m:10px;
-    --r-l:14px;
+    --r-s:8px;
+    --r-m:14px;
+    --r-l:22px;
     --ease:cubic-bezier(.22,.8,.3,1);
     --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
 }
@@ -384,6 +386,24 @@ input.seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background
     .topbar{gap:8px;}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important;}}
+
+/* ---------- identité visuelle (DA rouge/corail, dégradé, halo) ---------- */
+body{font-weight:400;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(900px 480px at 85% -10%,rgba(255,61,90,.13),transparent 65%),radial-gradient(800px 420px at 0% 0%,rgba(61,165,255,.08),transparent 60%);}
+.topbar,main,.banner{position:relative;z-index:1;}
+.brand{font-size:19px;font-weight:800;letter-spacing:-.4px;}
+.mark{width:30px;height:30px;border-radius:9px;background:var(--accent-grad);box-shadow:0 4px 16px rgba(255,61,90,.45);}
+.btn{font-weight:700;}
+.btn-primary{background:var(--accent-grad);color:#fff;box-shadow:0 8px 24px rgba(255,61,90,.35);}
+.btn-primary:hover{background:var(--accent-grad);filter:brightness(1.08);}
+.btn-quiet{background:rgba(255,255,255,.02);}
+.ibtn.fill{background:var(--accent-grad);color:#fff;box-shadow:0 4px 14px rgba(255,61,90,.35);}
+.ibtn.fill:hover{background:var(--accent-grad);filter:brightness(1.08);}
+.intro h1{font-weight:800;}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border-radius:var(--r-l);box-shadow:0 30px 80px rgba(0,0,0,.5);padding:30px;}
+.panel h2{font-weight:700;}
+.room-code{font-weight:700;}
 </style>
 </head>
 <body>
